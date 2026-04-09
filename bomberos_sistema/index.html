@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Emergencias - Bomberos Colombia</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+</head>
+<body>
+        <!-- SECCIÓN DE LOGIN -->
+        <section id="login-section" class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <a class="login-logo" href="https://www.montenegro-quindio.gov.co/" target="_blank" rel="noopener noreferrer" aria-label="Ir al sitio oficial de Montenegro Quindio">
+                        <img src="assets/images/logo.png" alt="Logo Bomberos" onerror="this.closest('.login-logo').classList.add('login-logo--empty')">
+                    </a>
+                    <div class="welcome-banner" id="welcome-banner">
+                        <strong>Bienvenido</strong>
+                        <p>Al sistema de gestión de emergencias de Bomberos de Colombia. Ingrese para continuar con una operación segura y organizada.</p>
+                    </div>
+                    <h1>Sistema de Gestión de Emergencias</h1>
+                    <p class="login-subtitle">Bomberos de Colombia</p>
+                </div>
+
+                <!-- Tabs para Login/Registro -->
+                <div class="login-tabs">
+                    <button id="login-tab-login" class="login-tab active" data-tab="login">
+                        Iniciar Sesión
+                    </button>
+                    <button id="login-tab-register" class="login-tab" data-tab="register">
+                        Crear Cuenta
+                    </button>
+                </div>
+
+                <!-- FORMULARIO DE LOGIN -->
+                <form id="login-form" class="login-form active">
+                    <div class="form-header">
+                        <h2>Bienvenido de vuelta</h2>
+                        <p>Ingrese sus credenciales para acceder al sistema</p>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="login-cuerpo">Cuerpo u Organismo</label>
+                        <select id="login-cuerpo" required>
+                            <option value="">Selecciona tu cuerpo...</option>
+                            <option value="BENEMERITO">BENEMERITO CUERPO DE BOMBEROS</option>
+                            <option value="FUNDADORES">CUERPO DE BOMBEROS FUNDADORES</option>
+                            <option value="PUEBLO_TAPAO">CUERPO DE BOMBEROS PUEBLO TAPAO</option>
+                            <option value="DEFENSA_CIVIL_COLOMBIANA">DEFENSA CIVIL COLOMBIANA</option>
+                            <option value="CRUZ_ROJA_MONTENEGRO">CRUZ ROJA MONTENEGRO</option>
+                            <option value="SECRETARIA_GOBIERNO">SECRETARIA DE GOBIERNO</option>
+                        </select>
+                        <small class="field-help">Seleccione su cuerpo, organismo de apoyo o el acceso institucional de supervisión</small>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="login-usuario">Usuario</label>
+                        <input type="text" id="login-usuario" placeholder="Ingrese su usuario" required autocomplete="username">
+                        <small class="field-help">Su nombre de usuario en el sistema</small>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="login-password">Contraseña</label>
+                        <div class="password-input-container">
+                            <input type="password" id="login-password" placeholder="Ingrese su contraseña" required autocomplete="current-password">
+                            <button type="button" class="password-toggle" id="login-password-toggle" aria-label="Mostrar contraseña">
+                                <i class="eye-icon">Ver</i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-login">
+                            Iniciar Sesión
+                        </button>
+                    </div>
+
+                    <div class="form-support">
+                        <a href="#" id="forgot-password-link" class="support-link">Recuperar contraseña</a>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>¿No tiene cuenta? <a href="#" id="switch-to-register">Regístrese aquí</a></p>
+                    </div>
+                </form>
+
+                <!-- FORMULARIO DE REGISTRO -->
+                <form id="register-form" class="login-form">
+                    <div class="form-header">
+                        <h2>Crear Nueva Cuenta</h2>
+                        <p>Complete el formulario para unirse al sistema</p>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="reg-nombre">Nombre Completo</label>
+                        <input type="text" id="reg-nombre" placeholder="Ingrese su nombre completo" required autocomplete="name">
+                        <small class="field-help">Nombre y apellidos del usuario</small>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="reg-rango">Rango</label>
+                        <input type="text" id="reg-rango" placeholder="Ingrese su rango" required autocomplete="off">
+                        <small class="field-help">Ej. Comandante, Bombero, Jefe de Turno</small>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="reg-usuario">Usuario</label>
+                        <input type="text" id="reg-usuario" placeholder="Ingrese su usuario" required autocomplete="username">
+                        <small class="field-help">Nombre de usuario único para iniciar sesión</small>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="reg-password">Contraseña</label>
+                        <div class="password-input-container">
+                            <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password">
+                            <button type="button" class="password-toggle" id="reg-password-toggle" aria-label="Mostrar contraseña">
+                                <i class="eye-icon">Ver</i>
+                            </button>
+                        </div>
+                        <small class="field-help">Mínimo 6 caracteres para mayor seguridad</small>
+                    </div>
+
+                    <div class="login-group">
+                        <label for="reg-cuerpo">Cuerpo u Organismo</label>
+                        <select id="reg-cuerpo" required>
+                            <option value="">Selecciona tu cuerpo...</option>
+                            <option value="BENEMERITO">BENEMERITO CUERPO DE BOMBEROS</option>
+                            <option value="FUNDADORES">CUERPO DE BOMBEROS FUNDADORES</option>
+                            <option value="PUEBLO_TAPAO">CUERPO DE BOMBEROS PUEBLO TAPAO</option>
+                            <option value="DEFENSA_CIVIL_COLOMBIANA">DEFENSA CIVIL COLOMBIANA</option>
+                            <option value="CRUZ_ROJA_MONTENEGRO">CRUZ ROJA MONTENEGRO</option>
+                            <option value="SECRETARIA_GOBIERNO">SECRETARIA DE GOBIERNO</option>
+                        </select>
+                        <small class="field-help">Seleccione el cuerpo, organismo o entidad al que pertenece</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-login">
+                            Crear Cuenta
+                        </button>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>¿Ya tiene cuenta? <a href="#" id="switch-to-login">Inicie sesión aquí</a></p>
+                    </div>
+                </form>
+
+                <!-- Mensajes de estado -->
+                <div id="login-messages" class="login-messages" style="display: none;">
+                    <div id="login-success" class="message success" style="display: none;">
+                        <i class="message-icon">✅</i>
+                        <span id="success-text"></span>
+                    </div>
+                    <div id="login-error" class="message error" style="display: none;">
+                        <i class="message-icon">❌</i>
+                        <span id="error-text"></span>
+                    </div>
+                    <div id="login-loading" class="message loading" style="display: none;">
+                        <i class="message-icon">⏳</i>
+                        <span>Procesando...</span>
+                    </div>
+                </div>
+
+                <div id="recovery-modal" class="recovery-modal" style="display: none;">
+                    <div class="recovery-modal__dialog">
+                        <div class="recovery-modal__header">
+                            <h3>Recuperar contraseña</h3>
+                            <button type="button" id="recovery-close" class="recovery-modal__close" aria-label="Cerrar recuperación de contraseña">&times;</button>
+                        </div>
+                        <p class="recovery-modal__intro">Verifique sus datos y defina una nueva contraseña para recuperar el acceso.</p>
+                        <form id="recovery-form" class="recovery-form">
+                            <div class="login-group">
+                                <label for="recovery-cuerpo">Cuerpo u Organismo</label>
+                                <select id="recovery-cuerpo" required>
+                                    <option value="">Selecciona tu cuerpo...</option>
+                                    <option value="BENEMERITO">BENEMERITO CUERPO DE BOMBEROS</option>
+                                    <option value="FUNDADORES">CUERPO DE BOMBEROS FUNDADORES</option>
+                                    <option value="PUEBLO_TAPAO">CUERPO DE BOMBEROS PUEBLO TAPAO</option>
+                                    <option value="DEFENSA_CIVIL_COLOMBIANA">DEFENSA CIVIL COLOMBIANA</option>
+                                    <option value="CRUZ_ROJA_MONTENEGRO">CRUZ ROJA MONTENEGRO</option>
+                                    <option value="SECRETARIA_GOBIERNO">SECRETARIA DE GOBIERNO</option>
+                                </select>
+                            </div>
+                            <div class="login-group">
+                                <label for="recovery-usuario">Usuario</label>
+                                <input type="text" id="recovery-usuario" placeholder="Ingrese su usuario" required autocomplete="username">
+                            </div>
+                            <div class="login-group">
+                                <label for="recovery-nombre">Nombre completo</label>
+                                <input type="text" id="recovery-nombre" placeholder="Ingrese su nombre completo" required autocomplete="name">
+                            </div>
+                            <div class="login-group">
+                                <label for="recovery-password">Nueva contraseña</label>
+                                <div class="password-input-container">
+                                    <input type="password" id="recovery-password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password">
+                                    <button type="button" class="password-toggle" id="recovery-password-toggle" aria-label="Mostrar contraseña nueva">
+                                        <i class="eye-icon">Ver</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="login-group">
+                                <label for="recovery-password-confirm">Confirmar contraseña</label>
+                                <input type="password" id="recovery-password-confirm" placeholder="Repita la nueva contraseña" required minlength="6" autocomplete="new-password">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-login">Restablecer contraseña</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Información del sistema -->
+                <div class="system-info">
+                    <div class="info-item"><span>Conexión segura</span></div>
+                    <div class="info-item"><span>Sistema en línea</span></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN PRINCIPAL (OCULTA HASTA LOGIN) -->
+        <div id="main-app" class="main-app" style="display: none;">
+        <div class="container">
+            <div class="app-shell">
+                <div class="app-shell__meta">
+                    <span class="app-badge">Centro de Operaciones</span>
+                    <span class="app-status" id="system-status">Sistema listo</span>
+                    <span class="user-info-text" id="user-info"></span>
+                </div>
+                <div class="app-shell__datetime">
+                    <div class="datetime-widget" id="datetime-widget">
+                        <span class="datetime-day" id="datetime-day">Lunes</span>
+                        <span class="datetime-separator">•</span>
+                        <span class="datetime-date" id="datetime-date">1 de Abril</span>
+                        <span class="datetime-separator">•</span>
+                        <span class="datetime-time" id="datetime-time">14:30:15</span>
+                    </div>
+                </div>
+                <div class="app-shell__actions">
+                    <button type="button" class="btn btn-outline" id="fullscreen-btn">Pantalla completa</button>
+                    <button type="button" class="btn btn-outline" id="new-record-btn">Nueva emergencia</button>
+                </div>
+            </div>
+            <header>
+                <div class="header-content">
+                    <a class="header-logo-section" href="https://www.montenegro-quindio.gov.co/" target="_blank" rel="noopener noreferrer" aria-label="Ir al sitio oficial de Montenegro Quindio">
+                        <img src="assets/images/logo.png" 
+                             alt="Logo Bomberos Montenegro" 
+                             class="header-logo-img"
+                             id="header-logo">
+                    </a>
+                    <div class="header-text">
+                        <h1>Sistema de Gestión de Emergencias</h1>
+                        <p>Bomberos de Colombia</p>
+                    </div>
+                </div>
+                <div class="header-summary">
+                    <div class="summary-card">
+                        <span class="summary-card__label">Total registros</span>
+                        <strong class="summary-card__value" id="stat-total">0</strong>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-card__label">Hoy</span>
+                        <strong class="summary-card__value" id="stat-today">0</strong>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-card__label">Con coordenadas</span>
+                        <strong class="summary-card__value" id="stat-geolocated">0</strong>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-card__label">Último registro</span>
+                        <strong class="summary-card__value summary-card__value--small" id="stat-last">Sin datos</strong>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Botón Cerrar Sesión (Esquina Superior Derecha) -->
+            <div class="logout-fixed">
+                <a href="#" id="logout-btn" class="nav-link-chip nav-link-chip--danger">Cerrar Sesión</a>
+            </div>
+        
+        <nav class="top-nav">
+            <div class="top-nav__group">
+                <span class="top-nav__label">Operación</span>
+                <ul class="top-nav__list">
+                    <li><a href="#" class="active nav-link-card"><span class="nav-link-card__title">Ingreso de Emergencias</span><span class="nav-link-card__meta">Captura principal</span></a></li>
+                    <li><a href="#" id="control-center" class="nav-link-card"><span class="nav-link-card__title">Centro de Control</span><span class="nav-link-card__meta">Monitoreo operativo</span></a></li>
+                    <li><a href="#" id="view-records" class="nav-link-card"><span class="nav-link-card__title">Ver Registros</span><span class="nav-link-card__meta">Historial y consulta</span></a></li>
+                    <li><a href="#" id="mensajeria-link" class="nav-link-card"><span class="nav-link-card__title">Mensajería</span><span class="nav-link-card__meta">Comunicación interna</span></a></li>
+                    <li><a href="#" id="admin-panel-link" class="nav-link-card nav-link-card--admin" style="display: none;"><span class="nav-link-card__title">Panel de Supervisión</span><span class="nav-link-card__meta">Secretaría de Gobierno</span></a></li>
+                    <li><a href="#" id="legal-info" class="nav-link-card"><span class="nav-link-card__title">Conformidad Legal</span><span class="nav-link-card__meta">Normativa y soporte</span></a></li>
+                </ul>
+            </div>
+
+            <div class="top-nav__group top-nav__group--actions">
+                <span class="top-nav__label">Exportaciones y Seguridad</span>
+                <ul class="top-nav__list top-nav__list--compact">
+                    <li><a href="#" id="export-excel" class="nav-link-chip">Excel</a></li>
+                    <li><a href="#" id="import-excel" class="nav-link-chip">Importar Excel</a></li>
+                    <li><a href="#" id="export-monthly" class="nav-link-chip">Reporte Mensual</a></li>
+                    <li><a href="#" id="export-backup" class="nav-link-chip">Exportar Backup</a></li>
+                    <li><a href="#" id="import-backup" class="nav-link-chip">Importar Backup</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <main>
+            <section id="emergency-form-section" class="active-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Ingreso de Datos de Emergencia</h2>
+                        <p>Captura operativa con borrador automático y ubicación georreferenciada.</p>
+                    </div>
+                    <span class="section-chip">Modo captura</span>
+                </div>
+                <form id="emergency-form" novalidate>
+                    <div class="form-intro">
+                        <p>Completa primero los datos principales para registrar la emergencia con menos errores.</p>
+                    </div>
+                    <div class="form-feedback" id="form-feedback" hidden aria-live="polite"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha:</label>
+                            <input type="date" id="fecha" required>
+                            <small class="help-text">Debe corresponder a la fecha real de la atención.</small>
+                        </div>  
+                        <div class="form-group">
+                            <label for="hora">Hora:</label>
+                            <input type="time" id="hora" required>
+                            <small class="help-text">Usa formato de 24 horas.</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="municipio">Municipio:</label>
+                            <input type="text" id="municipio" list="municipios-list" required maxlength="80" autocomplete="address-level2" placeholder="Seleccione o escriba un municipio">
+                            <datalist id="municipios-list"></datalist>
+                            <small class="help-text">El listado muestra municipios de Colombia y se filtra por departamento.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="departamento">Departamento de Colombia:</label>
+                            <select id="departamento" required>
+                                <option value="">Seleccione un departamento...</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Arauca">Arauca</option>
+                                <option value="Atlántico">Atlántico</option>
+                                <option value="Bogotá D.C.">Bogotá D.C.</option>
+                                <option value="Bolívar">Bolívar</option>
+                                <option value="Boyacá">Boyacá</option>
+                                <option value="Caldas">Caldas</option>
+                                <option value="Caquetá">Caquetá</option>
+                                <option value="Casanare">Casanare</option>
+                                <option value="Cauca">Cauca</option>
+                                <option value="Cesar">Cesar</option>
+                                <option value="Chocó">Chocó</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Cundinamarca">Cundinamarca</option>
+                                <option value="Guainía">Guainía</option>
+                                <option value="Guaviare">Guaviare</option>
+                                <option value="Huila">Huila</option>
+                                <option value="La Guajira">La Guajira</option>
+                                <option value="Magdalena">Magdalena</option>
+                                <option value="Meta">Meta</option>
+                                <option value="Nariño">Nariño</option>
+                                <option value="Norte de Santander">Norte de Santander</option>
+                                <option value="Putumayo">Putumayo</option>
+                                <option value="Quindío">Quindío</option>
+                                <option value="Risaralda">Risaralda</option>
+                                <option value="San Andrés y Providencia">San Andrés y Providencia</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Tolima">Tolima</option>
+                                <option value="Valle del Cauca">Valle del Cauca</option>
+                                <option value="Vaupés">Vaupés</option>
+                                <option value="Vichada">Vichada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo-incidente">Tipo de Incidente:</label>
+                            <select id="tipo-incidente" required>
+                                <option value="">Seleccione un tipo...</option>
+                                <option value="incendio">Incendio</option>
+                                <option value="explosion">Explosión</option>
+                                <option value="inspeccion">Inspección</option>
+                                <option value="despeje-vial">Despeje Vial</option>
+                                <option value="control-hidrocarburos">Control de Hidrocarburos</option>
+                                <option value="control-abejas">Control de Abejas</option>
+                                <option value="accidente-transito">Accidente de Tránsito</option>
+                                <option value="atencion-paciente">Atención a Paciente</option>
+                                <option value="rescate">Rescate</option>
+                                <option value="fuga">Fuga</option>
+                                <option value="derrame">Derrame</option>
+                                <option value="deslizamiento">Deslizamiento</option>
+                                <option value="desfile">Desfile</option>
+                                <option value="simulacro">Simulacro</option>
+                                <option value="suministro-agua">Suministro de Agua</option>
+                                <option value="entrega-ayudas">Entrega de Ayudas</option>
+                                <option value="censo">Censo</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="entidad-apoyo">Entidad que Apoya:</label>
+                            <input type="text" id="entidad-apoyo" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre-atendio">Nombre del que Atiende:</label>
+                            <input type="text" id="nombre-atendio" placeholder="Ej: Carlos Ramírez" maxlength="80" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="rango-atendio">Rango:</label>
+                            <input type="text" id="rango-atendio" placeholder="Ej: Sargento" maxlength="50">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre-paciente">Nombre del Paciente Afectado:</label>
+                            <input type="text" id="nombre-paciente" maxlength="80" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="identificacion-paciente">Identificación del Paciente:</label>
+                            <input type="text" id="identificacion-paciente" inputmode="numeric" maxlength="20" placeholder="Solo numeros">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edad">Edad:</label>
+                            <input type="number" id="edad" min="0" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="sexo">Sexo:</label>
+                            <select id="sexo">
+                                <option value="">Seleccione...</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="barrio-vereda">Barrio o Vereda:</label>
+                            <input type="text" id="barrio-vereda" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="direccion">Dirección:</label>
+                            <input type="text" id="direccion" maxlength="120" autocomplete="street-address">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="mapa-ubicacion">Coordenadas de la Emergencia:</label>
+                            <div class="location-card">
+                                <div class="form-row location-fields">
+                                    <div class="form-group">
+                                        <label for="latitud">Latitud:</label>
+                                        <input type="number" id="latitud" step="any" placeholder="Ej: 4.7110">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="longitud">Longitud:</label>
+                                        <input type="number" id="longitud" step="any" placeholder="Ej: -74.0721">
+                                    </div>
+                                    <div class="form-group location-action">
+                                        <button type="button" class="btn btn-outline" id="usar-ubicacion">Usar mi ubicación</button>
+                                    </div>
+                                </div>
+                                <p class="help-text">Puedes escribir las coordenadas o seleccionar el punto directamente en el mapa.</p>
+                                <div id="mapa-ubicacion" class="map-container" aria-label="Mapa para seleccionar coordenadas"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono:</label>
+                            <input type="tel" id="telefono" inputmode="tel" maxlength="20" placeholder="Ej: 3001234567">
+                        </div>
+                        <div class="form-group">
+                            <label for="total-afectados">Total de Afectados:</label>
+                            <input type="number" id="total-afectados" min="0" max="999">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="perdidas">Pérdidas (descripción):</label>
+                            <input type="text" id="perdidas" maxlength="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="unidades">Unidades:</label>
+                            <input type="text" id="unidades" maxlength="120">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="display: none;" aria-hidden="true">
+                        <div class="form-group">
+                            <label for="departamento-legacy">Departamento de Colombia:</label>
+                            <select id="departamento-legacy" tabindex="-1">
+                                <option value="">Seleccione un departamento...</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Arauca">Arauca</option>
+                                <option value="Atlántico">Atlántico</option>
+                                <option value="Bogotá D.C.">Bogotá D.C.</option>
+                                <option value="Bolívar">Bolívar</option>
+                                <option value="Boyacá">Boyacá</option>
+                                <option value="Caldas">Caldas</option>
+                                <option value="Caquetá">Caquetá</option>
+                                <option value="Casanare">Casanare</option>
+                                <option value="Cauca">Cauca</option>
+                                <option value="Cesar">Cesar</option>
+                                <option value="Chocó">Chocó</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Cundinamarca">Cundinamarca</option>
+                                <option value="Guainía">Guainía</option>
+                                <option value="Guaviare">Guaviare</option>
+                                <option value="Huila">Huila</option>
+                                <option value="La Guajira">La Guajira</option>
+                                <option value="Magdalena">Magdalena</option>
+                                <option value="Meta">Meta</option>
+                                <option value="Nariño">Nariño</option>
+                                <option value="Norte de Santander">Norte de Santander</option>
+                                <option value="Putumayo">Putumayo</option>
+                                <option value="Quindío">Quindío</option>
+                                <option value="Risaralda">Risaralda</option>
+                                <option value="San Andrés y Providencia">San Andrés y Providencia</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Tolima">Tolima</option>
+                                <option value="Valle del Cauca">Valle del Cauca</option>
+                                <option value="Vaupés">Vaupés</option>
+                                <option value="Vichada">Vichada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="codigo-emergencia">Código de Emergencia:</label>
+                            <input type="text" id="codigo-emergencia" placeholder="Ej: EMRG-2026-001" maxlength="30">
+                            <small class="help-text">Se genera automáticamente si lo dejas vacío.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehiculos">Vehículos:</label>
+                            <input type="text" id="vehiculos" placeholder="Ej: Máquina extintora, ambulancia" maxlength="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="observaciones">Observaciones:</label>
+                            <textarea id="observaciones" placeholder="Detalles adicionales de la emergencia" maxlength="600"></textarea>
+                            <small class="help-text">Maximo 600 caracteres.</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">💾</span>
+                            <span class="btn-text">Guardar Emergencia</span>
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">Limpiar Formulario</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <section id="records-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Registros de Emergencias</h2>
+                        <p>Consulta, filtra y administra las atenciones registradas.</p>
+                    </div>
+                    <span class="section-chip" id="records-count-label">0 registros</span>
+                </div>
+                <div class="records-toolbar">
+                    <div class="records-toolbar__search">
+                        <label for="records-search">Búsqueda rápida</label>
+                        <input type="search" id="records-search" placeholder="Buscar por código, municipio, paciente o incidente">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="records-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Código de Emergencia</th>
+                                <th>Hora</th>
+                                <th>Municipio</th>
+                                <th>Departamento</th>
+                                <th>Tipo de Incidente</th>
+                                <th>Entidad de Apoyo</th>
+                                <th>Paciente</th>
+                                <th>Total Afectados</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body">
+                            <!-- Records will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CENTRO DE CONTROL -->
+            <section id="control-center-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Centro de Control Operativo</h2>
+                        <p>Observación en tiempo real de todas las emergencias activas y coordenadas.</p>
+                    </div>
+                    <span class="section-chip">Monitoreo activo</span>
+                </div>
+                
+                <div class="control-center__grid">
+                    <!-- Estadísticas Rápidas -->
+                    <div class="control-stats">
+                        <div class="stat-box stat-active">
+                            <div class="stat-number" id="active-emergencies">0</div>
+                            <div class="stat-label">Emergencias Activas</div>
+                        </div>
+                        <div class="stat-box stat-today">
+                            <div class="stat-number" id="emergencies-today">0</div>
+                            <div class="stat-label">Registradas Hoy</div>
+                        </div>
+                        <div class="stat-box stat-geolocated">
+                            <div class="stat-number" id="with-coords">0</div>
+                            <div class="stat-label">Con Coordenadas</div>
+                        </div>
+                        <div class="stat-box stat-incident-types">
+                            <div class="stat-number" id="incident-types">0</div>
+                            <div class="stat-label">Tipos de Incidentes</div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa de Emergencias -->
+                    <div class="control-map">
+                        <h3>Mapa de Emergencias Activas</h3>
+                        <div id="control-map-container" class="map-container" aria-label="Mapa de emergencias activas"></div>
+                    </div>
+
+                    <!-- Lista de Emergencias Activas -->
+                    <div class="control-incidents">
+                        <h3>Emergencias Activas (Últimas 24h)</h3>
+                        <div class="incidents-filter">
+                            <select id="incident-type-filter">
+                                <option value="">Todos los tipos</option>
+                                <option value="incendio">Incendio</option>
+                                <option value="explosion">Explosión</option>
+                                <option value="accidente-transito">Accidente de Tránsito</option>
+                                <option value="atencion-paciente">Atención a Paciente</option>
+                                <option value="rescate">Rescate</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="incidents-list" id="incidents-list">
+                            <!-- Emergencias activas se cargarán aquí -->
+                        </div>
+                    </div>
+
+                    <!-- Gráficos de Estadísticas -->
+                    <div class="control-charts">
+                        <h3>Histórico del Día</h3>
+                        <div id="incidents-chart" class="chart-container">
+                            <div class="chart-placeholder">Cargando gráfico...</div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Auditoría -->
+                    <div class="control-audit">
+                        <h3>Últimas Actividades (Auditoría)</h3>
+                        <div class="audit-log" id="audit-log">
+                            <div class="audit-entry-placeholder">Sin actividades registradas</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONFORMIDAD LEGAL -->
+            <section id="legal-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Conformidad Legal y Documentación</h2>
+                        <p>Normativas de Bomberos Colombia y Protección de Datos Personales</p>
+                    </div>
+                    <span class="section-chip">Cumplimiento normativo</span>
+                </div>
+
+                <div class="legal-container">
+                    <!-- Tabs para diferentes documentos -->
+                    <div class="legal-tabs">
+                        <button class="legal-tab active" data-tab="normas">Normas de Bomberos</button>
+                        <button class="legal-tab" data-tab="privacidad">Privacidad de Datos</button>
+                        <button class="legal-tab" data-tab="auditoria">Auditoría y Trazabilidad</button>
+                        <button class="legal-tab" data-tab="terminos">Términos de Uso</button>
+                    </div>
+
+                    <!-- Normas de Bomberos -->
+                    <div class="legal-content active" id="tab-normas">
+                        <h3>Conformidad con Normas de Bomberos Colombia</h3>
+                        <div class="legal-doc">
+                            <h4>Resolución vigente de Bomberos Colombia</h4>
+                            <p>Este sistema cumple con las siguientes reglamentaciones:</p>
+                            <ul>
+                                <li>✓ Estándar de Información Georreferenciada (Decreto 412 de 2023)</li>
+                                <li>✓ Registro Nacional de Emergencias (RNA)</li>
+                                <li>✓ Clasificación Internacional de Incidentes (ICS)</li>
+                                <li>✓ Protocolo de Respuesta Operativa (PRO-2023)</li>
+                                <li>✓ Preservación de Datos Operativos (mín. 5 años)</li>
+                                <li>✓ Accesibilidad según WCAG 2.1 AA</li>
+                            </ul>
+                            <p class="certification-note"><strong>Certificación de Uso:</strong> Este sistema está autorizado para uso oficial de Bomberos de Colombia y sus delegaciones territoriales.</p>
+                        </div>
+                    </div>
+
+                    <!-- Privacidad de Datos -->
+                    <div class="legal-content" id="tab-privacidad">
+                        <h3>Política de Protección de Datos Personales</h3>
+                        <div class="legal-doc">
+                            <h4>Conformidad con GDPR y Normativa Colombiana</h4>
+                            <p><strong>Última actualización:</strong> Abril 2026</p>
+                            
+                            <h5>1. Recolección de Datos</h5>
+                            <p>Este sistema recolecta únicamente datos necesarios para la atención de emergencias:</p>
+                            <ul>
+                                <li>🔐 Datos de pacientes (con consentimiento implícito por emergencia)</li>
+                                <li>🔐 Información de ubicación (geolocalización operativa)</li>
+                                <li>🔐 Datos de atención (solo interno de Bomberos)</li>
+                            </ul>
+
+                            <h5>2. Almacenamiento</h5>
+                            <ul>
+                                <li>📦 Almacenamiento Local: IndexedDB (navegador local)</li>
+                                <li>📦 Sin servidor central (privacidad máxima)</li>
+                                <li>📦 Respaldos encriptados disponibles</li>
+                                <li>📦 Retención: 7 años conforme regulaciones</li>
+                            </ul>
+
+                            <h5>3. Derechos de los Interesados</h5>
+                            <ul>
+                                <li>✓ Derecho a saber qué datos se tienen</li>
+                                <li>✓ Derecho a rectificación de datos</li>
+                                <li>✓ Derecho a eliminación (solicitar a operador)</li>
+                                <li>✓ Derecho a portabilidad de datos</li>
+                            </ul>
+
+                            <p class="privacy-note"><strong>Responsable de Datos:</strong> Estación de Bomberos local / Jefe de Operaciones</p>
+                            <p class="privacy-contact"><strong>Para consultas:</strong> contacto@bomberoscolombia.gov.co</p>
+                        </div>
+                    </div>
+
+                    <!-- Auditoría y Trazabilidad -->
+                    <div class="legal-content" id="tab-auditoria">
+                        <h3>Sistema de Auditoría y Trazabilidad</h3>
+                        <div class="legal-doc">
+                            <h4>Registro de Actividades Operativas</h4>
+                            <p>Todas las operaciones quedan registradas automáticamente:</p>
+                            
+                            <h5>Eventos Registrados</h5>
+                            <ul>
+                                <li>👤 Quién accedió (usuario)</li>
+                                <li>📅 Cuándo (fecha y hora exacta)</li>
+                                <li>🎯 Qué hizo (crear, editar, eliminar, exportar, consultar)</li>
+                                <li>📍 Desde dónde (IP - si aplica)</li>
+                                <li>✅ Evento realizado correctamente sí/no</li>
+                            </ul>
+
+                            <h5>Descarga de Auditoría</h5>
+                            <button class="btn btn-outline" id="download-audit">📥 Descargar Registro de Auditoría (CSV)</button>
+                            <button class="btn btn-outline" id="download-audit-json">📥 Descargar Registro de Auditoría (JSON)</button>
+                            
+                            <p class="audit-note"><strong>Nota:</strong> Los registros de auditoría deben guardarse y resguardarse según protocolo de seguridad informática.</p>
+                        </div>
+                    </div>
+
+                    <!-- Términos de Uso -->
+                    <div class="legal-content" id="tab-terminos">
+                        <h3>Términos y Condiciones de Uso</h3>
+                        <div class="legal-doc">
+                            <h4>Acuerdo de Uso Oficial</h4>
+                            
+                            <h5>1. Autoridad de Uso</h5>
+                            <p>Este sistema está destinado exclusivamente para personal autorizado de Bomberos de Colombia. Su uso por personas no autorizadas constituye violación de seguridad.</p>
+
+                            <h5>2. Responsabilidades del Usuario</h5>
+                            <ul>
+                                <li>Mantener confidencialidad de datos ingresados</li>
+                                <li>No compartir credenciales de acceso</li>
+                                <li>Reportar anomalías detected</li>
+                                <li>Cumplir protocolos de seguridad</li>
+                                <li>Hacer respaldos periódicos</li>
+                            </ul>
+
+                            <h5>3. Responsabilidades de Bomberos de Colombia</h5>
+                            <ul>
+                                <li>Proteger datos almacenados</li>
+                                <li>Mantener disponibilidad del sistema</li>
+                                <li>Proporcionar actualizaciones de seguridad</li>
+                                <li>Capacitar a usuarios</li>
+                                <li>Cumplir normativa legal</li>
+                            </ul>
+
+                            <h5>4. Limitaciones de Responsabilidad</h5>
+                            <p>Este software se proporciona "tal como está". Aunque se han tomado todas las precauciones razonables, no se garantiza funcionamiento perfecto en todas las circunstancias. El usuario asume riesgos conocidos y desconocidos.</p>
+
+                            <h5>5. Vigencia</h5>
+                            <p>Estos términos rigen desde el 1 de Abril de 2026 y permanecen en vigencia indefinida a menos que sean revisados por autoridades competentes.</p>
+
+                            <div class="acceptance-box">
+                                <p>✅ <strong>DECLARACIÓN:</strong> Al usar este sistema, declaro que he leído y aceptado todos los términos y condiciones anteriores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DE MENSAJERÍA -->
+            <section id="mensajeria-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Mensajería Interdepartamental</h2>
+                        <p>Comunicación segura entre cuerpos de bomberos con notificaciones en tiempo real.</p>
+                    </div>
+                    <span class="section-chip">Comunicación</span>
+                </div>
+
+                <div id="mensajeria-container">
+                    <!-- La interfaz de mensajería se carga dinámicamente -->
+                </div>
+            </section>
+        </main>
+
+        <!-- PANEL DE ADMINISTRACIÓN (OCULTO POR DEFECTO) -->
+        <div id="admin-panel" class="admin-panel" style="display: none;">
+            <div class="admin-header">
+                <h2>Panel de Supervisión Institucional</h2>
+                <p>Secretaría de Gobierno con visión consolidada de los cinco usuarios operativos del sistema.</p>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="dashboard">Resumen</button>
+                <button class="admin-tab" data-tab="emergencias">Todas las Emergencias</button>
+                <button class="admin-tab" data-tab="estadisticas">Estadísticas</button>
+                <button class="admin-tab" data-tab="auditoria">Auditoría</button>
+                <button class="admin-tab" data-tab="usuarios">Usuarios</button>
+            </div>
+
+            <div class="admin-content">
+                <!-- Dashboard -->
+                <div id="admin-dashboard" class="admin-section active">
+                    <h3>Resumen Ejecutivo</h3>
+                    <p>Cargando supervisión consolidada...</p>
+                </div>
+
+                <!-- Todas las Emergencias -->
+                <div id="admin-emergencias" class="admin-section">
+                    <h3>Todas las Emergencias del Sistema</h3>
+                    <p>Cargando emergencias de los tres cuerpos...</p>
+                </div>
+
+                <!-- Estadísticas -->
+                <div id="admin-estadisticas" class="admin-section">
+                    <h3>Estadísticas Globales</h3>
+                    <p>Cargando estadísticas...</p>
+                </div>
+
+                <!-- Auditoría -->
+                <div id="admin-auditoria" class="admin-section">
+                    <h3>Registro de Auditoría</h3>
+                    <p>Cargando registros de auditoría...</p>
+                </div>
+
+                <!-- Usuarios -->
+                <div id="admin-usuarios" class="admin-section">
+                    <h3>Gestión de Usuarios</h3>
+                    <p>Cargando usuarios...</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Sistema de Gestión de Emergencias - Bomberos Colombia</p>
+        </footer>
+        </div>
+        </div><!-- cierre de main-app -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+    <!-- Registrar Service Worker para persistencia offline -->
+    <script>
+        // Actualizar fecha y hora en tiempo real
+        function updateDateTimeWidget() {
+            const now = new Date();
+            
+            const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                              'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            
+            const day = dayNames[now.getDay()];
+            const date = now.getDate();
+            const month = monthNames[now.getMonth()];
+            const hour = String(now.getHours()).padStart(2, '0');
+            const minute = String(now.getMinutes()).padStart(2, '0');
+            const second = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('datetime-day').textContent = day;
+            document.getElementById('datetime-date').textContent = `${date} de ${month}`;
+            document.getElementById('datetime-time').textContent = `${hour}:${minute}:${second}`;
+        }
+        
+        // Actualizar cada segundo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                updateDateTimeWidget();
+                setInterval(updateDateTimeWidget, 1000);
+            });
+        } else {
+            updateDateTimeWidget();
+            setInterval(updateDateTimeWidget, 1000);
+        }
+
+        // Registrar Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                try {
+                    const appBaseUrl = new URL('./', window.location.href);
+                    const registration = await navigator.serviceWorker.register(
+                        new URL('sw.js', appBaseUrl).toString(),
+                        { scope: appBaseUrl.pathname }
+                    );
+                    console.log('✓ Service Worker registrado correctamente:', registration);
+                    
+                    // Solicitar permiso de persistencia
+                    if (navigator.storage && navigator.storage.persist) {
+                        const isPersistent = await navigator.storage.persist();
+                        console.log('✓ Almacenamiento persistente:', isPersistent ? 'Habilitado' : 'Pendiente de permisos');
+                    }
+                    
+                    // Background Sync para sincronización automática
+                    if (registration.sync) {
+                        registration.sync.register('sync-emergencias');
+                        console.log('✓ Sincronización en background configurada');
+                    }
+                } catch (error) {
+                    console.warn('✗ Service Worker no disponible (modo de desarrollo):', error);
+                }
+            });
+        }
+    </script>
+    <script src="js/runtime-config.js"></script>
+    <script src="js/persistence.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/backup.js"></script>
+
+    <!-- Modal para emergencias -->
+    <div id="emergencia-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Nueva Emergencia</h3>
+                <span class="modal-close close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="emergencia-form">
+                    <input type="hidden" id="emergencia-id" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-fecha">Fecha:</label>
+                            <input type="date" id="modal-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-hora">Hora:</label>
+                            <input type="time" id="modal-hora" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-municipio">Municipio:</label>
+                            <input type="text" id="modal-municipio" list="modal-municipios-list" required maxlength="80" placeholder="Seleccione o escriba un municipio">
+                            <datalist id="modal-municipios-list"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-departamento">Departamento:</label>
+                            <select id="modal-departamento" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Arauca">Arauca</option>
+                                <option value="Atlántico">Atlántico</option>
+                                <option value="Bogotá D.C.">Bogotá D.C.</option>
+                                <option value="Bolívar">Bolívar</option>
+                                <option value="Boyacá">Boyacá</option>
+                                <option value="Caldas">Caldas</option>
+                                <option value="Caquetá">Caquetá</option>
+                                <option value="Casanare">Casanare</option>
+                                <option value="Cauca">Cauca</option>
+                                <option value="Cesar">Cesar</option>
+                                <option value="Chocó">Chocó</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Cundinamarca">Cundinamarca</option>
+                                <option value="Guainía">Guainía</option>
+                                <option value="Guaviare">Guaviare</option>
+                                <option value="Huila">Huila</option>
+                                <option value="La Guajira">La Guajira</option>
+                                <option value="Magdalena">Magdalena</option>
+                                <option value="Meta">Meta</option>
+                                <option value="Nariño">Nariño</option>
+                                <option value="Norte de Santander">Norte de Santander</option>
+                                <option value="Putumayo">Putumayo</option>
+                                <option value="Quindío">Quindío</option>
+                                <option value="Risaralda">Risaralda</option>
+                                <option value="San Andrés y Providencia">San Andrés y Providencia</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Tolima">Tolima</option>
+                                <option value="Valle del Cauca">Valle del Cauca</option>
+                                <option value="Vaupés">Vaupés</option>
+                                <option value="Vichada">Vichada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-tipo-incidente">Tipo de Incidente:</label>
+                            <select id="modal-tipo-incidente" required>
+                                <option value="">Seleccione un tipo...</option>
+                                <option value="incendio">Incendio</option>
+                                <option value="explosion">Explosión</option>
+                                <option value="inspeccion">Inspección</option>
+                                <option value="despeje-vial">Despeje Vial</option>
+                                <option value="control-hidrocarburos">Control de Hidrocarburos</option>
+                                <option value="control-abejas">Control de Abejas</option>
+                                <option value="accidente-transito">Accidente de Tránsito</option>
+                                <option value="atencion-paciente">Atención a Paciente</option>
+                                <option value="rescate">Rescate</option>
+                                <option value="fuga">Fuga</option>
+                                <option value="derrame">Derrame</option>
+                                <option value="deslizamiento">Deslizamiento</option>
+                                <option value="desfile">Desfile</option>
+                                <option value="simulacro">Simulacro</option>
+                                <option value="suministro-agua">Suministro de Agua</option>
+                                <option value="entrega-ayudas">Entrega de Ayudas</option>
+                                <option value="censo">Censo</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-entidad-apoyo">Entidad que Apoya:</label>
+                            <input type="text" id="modal-entidad-apoyo" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-nombre-atendio">Nombre del que Atiende:</label>
+                            <input type="text" id="modal-nombre-atendio" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-rango-atendio">Rango:</label>
+                            <input type="text" id="modal-rango-atendio" maxlength="50">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-nombre-paciente">Nombre del Paciente:</label>
+                            <input type="text" id="modal-nombre-paciente" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-identificacion-paciente">Identificación:</label>
+                            <input type="text" id="modal-identificacion-paciente" maxlength="20">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-edad">Edad:</label>
+                            <input type="number" id="modal-edad" min="0" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-sexo">Sexo:</label>
+                            <select id="modal-sexo">
+                                <option value="">Seleccione...</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-direccion">Dirección:</label>
+                            <input type="text" id="modal-direccion" maxlength="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-telefono">Teléfono:</label>
+                            <input type="tel" id="modal-telefono" maxlength="20">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="display: none;" aria-hidden="true">
+                        <div class="form-group">
+                            <label for="modal-departamento-legacy">Departamento:</label>
+                            <select id="modal-departamento-legacy" tabindex="-1">
+                                <option value="">Seleccione...</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Arauca">Arauca</option>
+                                <option value="Atlántico">Atlántico</option>
+                                <option value="Bogotá D.C.">Bogotá D.C.</option>
+                                <option value="Bolívar">Bolívar</option>
+                                <option value="Boyacá">Boyacá</option>
+                                <option value="Caldas">Caldas</option>
+                                <option value="Caquetá">Caquetá</option>
+                                <option value="Casanare">Casanare</option>
+                                <option value="Cauca">Cauca</option>
+                                <option value="Cesar">Cesar</option>
+                                <option value="Chocó">Chocó</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Cundinamarca">Cundinamarca</option>
+                                <option value="Guainía">Guainía</option>
+                                <option value="Guaviare">Guaviare</option>
+                                <option value="Huila">Huila</option>
+                                <option value="La Guajira">La Guajira</option>
+                                <option value="Magdalena">Magdalena</option>
+                                <option value="Meta">Meta</option>
+                                <option value="Nariño">Nariño</option>
+                                <option value="Norte de Santander">Norte de Santander</option>
+                                <option value="Putumayo">Putumayo</option>
+                                <option value="Quindío">Quindío</option>
+                                <option value="Risaralda">Risaralda</option>
+                                <option value="San Andrés y Providencia">San Andrés y Providencia</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Tolima">Tolima</option>
+                                <option value="Valle del Cauca">Valle del Cauca</option>
+                                <option value="Vaupés">Vaupés</option>
+                                <option value="Vichada">Vichada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-codigo-emergencia">Código:</label>
+                            <input type="text" id="modal-codigo-emergencia" maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modal-observaciones">Observaciones:</label>
+                            <textarea id="modal-observaciones" maxlength="600"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar</button>
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
